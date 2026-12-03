@@ -8,7 +8,7 @@ on:
 jobs:
   sync-dcs:
     runs-on: ubuntu-latest
-    
+
     permissions:
       contents: write
 
@@ -55,6 +55,11 @@ jobs:
         env:
           DCS_FEED_URL: ${{ secrets.DCS_FEED_URL }}
         run: python personal_care_electronics.py
+
+      - name: Run Mixed Products
+        env:
+          DCS_FEED_URL: ${{ secrets.DCS_FEED_URL }}
+        run: python mixed_products.py
 
       - name: Commit Filtered CSVs
         run: |
